@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PL-300 Sample Exam 2</title>
+<style>
+:root{--bg:#0f1117;--card:#1a1d27;--accent:#f2c811;--accent2:#4fc3f7;--text:#e8eaf0;--muted:#8a90a4;--green:#4caf7d;--red:#e05d5d;--border:#2e3344;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:20px 14px;min-height:100vh;}
+.wrap{width:min(860px,96vw);}
+h1{font-size:1.3rem;}h1 span{color:var(--accent);}
+.sub{color:var(--muted);font-size:.85rem;margin:4px 0 16px;line-height:1.5;}
+.topbar{position:sticky;top:0;background:var(--bg);z-index:5;padding:10px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+#timer{font-size:1.15rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;}
+#timer.low{color:var(--red);}
+.qnav{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 16px;}
+.qnav button{width:34px;height:30px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-size:.75rem;}
+.qnav button.ans{background:#2a3a2e;color:var(--green);border-color:var(--green);}
+.qnav button.cur{border-color:var(--accent);color:var(--accent);font-weight:700;}
+.qnav button.flagged{border-color:#e0a05d;color:#e0a05d;}
+.qbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;}
+.dom{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent2);margin-bottom:10px;font-weight:600;}
+.qtext{font-size:1rem;line-height:1.6;white-space:pre-wrap;}
+.multi-note{color:var(--accent2);font-size:.8rem;margin-top:8px;}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:16px;}
+.opt{background:#202434;border:1px solid var(--border);border-radius:10px;padding:12px 14px;cursor:pointer;font-size:.92rem;line-height:1.45;}
+.opt:hover{border-color:var(--accent2);}
+.opt.sel{border-color:var(--accent);background:#2a2c1e;}
+.opt.correct{border-color:var(--green);background:#1d2f26;}
+.opt.wrong{border-color:var(--red);background:#33201f;}
+.btnrow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+button.b{background:var(--accent);color:#111;border:none;border-radius:10px;padding:11px 22px;font-size:.92rem;font-weight:600;cursor:pointer;}
+button.ghost{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:11px 22px;font-size:.92rem;cursor:pointer;}
+button.flag{background:transparent;color:#e0a05d;border:1px solid #e0a05d;border-radius:10px;padding:11px 16px;cursor:pointer;}
+.expl{margin-top:14px;padding:14px;border-radius:10px;background:#11131c;border-left:3px solid var(--accent2);font-size:.88rem;line-height:1.55;white-space:pre-wrap;}
+.hidden{display:none;}
+button.b,button.ghost,button.flag,.opt,.qnav button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+@media (max-width:540px){
+body{padding:12px 8px;}
+h1{font-size:1.1rem;}
+.qbox{padding:16px;}
+.qtext{font-size:.95rem;}
+.opt{padding:13px 12px;font-size:.88rem;min-height:44px;}
+.btnrow{gap:7px;}
+.btnrow button{flex:1 1 45%;min-height:46px;padding:11px 8px;font-size:.85rem;margin-left:0!important;}
+.qnav button{width:40px;height:38px;}
+#timer{font-size:1rem;}
+.score{font-size:2.4rem;}
+.domrow .nm{width:110px;font-size:.75rem;}
+.start{padding:18px;}
+}
+
+.result{padding:30px 10px;}
+.result h2{text-align:center;}
+.score{font-size:3.2rem;font-weight:700;color:var(--accent);text-align:center;margin:6px 0;}
+.passline{text-align:center;color:var(--muted);margin-bottom:22px;}
+.passline b.pass{color:var(--green);} .passline b.fail{color:var(--red);}
+.dombars{display:flex;flex-direction:column;gap:10px;max-width:560px;margin:0 auto 26px;}
+.domrow{display:flex;align-items:center;gap:10px;font-size:.85rem;}
+.domrow .nm{width:170px;color:var(--muted);}
+.domrow .bar{flex:1;height:14px;background:var(--card);border-radius:7px;overflow:hidden;}
+.domrow .bar div{height:100%;background:var(--accent2);}
+.domrow .pc{width:90px;text-align:right;font-variant-numeric:tabular-nums;}
+.start{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;text-align:center;}
+.start ul{text-align:left;display:inline-block;color:var(--muted);font-size:.9rem;line-height:1.9;margin:14px 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>PL-300 <span>Sample Exam 2</span></h1>
+<div class="sub">Full-length timed practice exam · 50 questions · 100 minutes · difficulty at or above the real PL-300 (skills measured as of Apr 20, 2026)</div>
+
+<div id="startScreen" class="start">
+<h2>Ready?</h2>
+<ul>
+<li>50 questions · <b>100 minutes</b> (real exam pacing)</li>
+<li>Mix of single-answer and multi-select (multi-select tells you how many to pick)</li>
+<li>No feedback until you submit — just like the real thing</li>
+<li>Flag questions to revisit; the navigator tracks answered/flagged</li>
+<li>Passing benchmark: <b>70%</b> (≈ Microsoft's 700/1000 scaled cut)</li>
+</ul><br>
+<button class="b" onclick="startExam()">Start exam</button>
+</div>
+
+<div id="exam" class="hidden">
+<div class="topbar"><b id="qcount"></b><span id="timer">100:00</span></div>
+<div class="qnav" id="qnav"></div>
+<div class="qbox">
+<div class="dom" id="dom"></div>
+<div class="qtext" id="qtext"></div>
+<div class="multi-note" id="mnote"></div>
+<div class="opts" id="opts"></div>
+<div class="btnrow">
+<button class="ghost" onclick="move(-1)">← Prev</button>
+<button class="b" onclick="move(1)">Next →</button>
+<button class="flag" onclick="toggleFlag()" id="flagBtn">⚑ Flag</button>
+<button class="ghost" style="margin-left:auto;border-color:var(--accent);color:var(--accent)" onclick="confirmSubmit()">Submit exam</button>
+</div>
+</div>
+</div>
+
+<div id="results" class="hidden result">
+<h2>Results</h2>
+<div class="score" id="finalPct"></div>
+<div class="passline" id="passline"></div>
+<div class="dombars" id="dombars"></div>
+<h3 style="margin:18px 0 10px">Review</h3>
+<div style="margin-bottom:12px"><label><input type="checkbox" id="onlyWrong" checked onchange="renderReview()"> Show incorrect only</label></div>
+<div id="review"></div>
+</div>
+</div>
+<script>
+const QS=[
+{d:0,q:"Fabrikam's analysts each import the same 8 GB of warehouse data into separate pbix files, straining the source nightly. Pick TWO platform changes that fix duplication and source load. (Choose 2)",o:["Move everyone to DirectQuery","Build one shared semantic model that analysts connect to (live/composite)","Stage the cleansed tables in a dataflow refreshed once, consumed by all models","Schedule refreshes at the same time"],a:[1,2],e:"Shared semantic model removes duplicate models; a dataflow removes duplicate extraction/prep. DirectQuery would multiply source load per visual query; simultaneous refreshes worsen the spike."},
+{d:0,q:"Which connection option retrieves only the model's metadata and always queries the source at view time, with NO data stored in the pbix?",o:["Import","DirectQuery","Live connection / DirectQuery (no cached data in the file)","Dual"],a:[2],e:"DirectQuery/live connections store only metadata; queries hit the source per interaction. Import caches data in the file; Dual caches but can also fold."},
+{d:0,q:"A text column 'Revenue' contains '$1,234.56' strings. The minimal-step robust conversion in Power Query is:",o:["Change type to Decimal directly","Replace '$' and ',' with empty THEN change type (or change type Using Locale en-US Currency)","Split by delimiter","Leave as text and use DAX VALUE()"],a:[1],e:"Currency symbols/thousands separators break a plain type change. Strip them (or use Using Locale with Currency type) then type as decimal/fixed decimal. DAX conversion would keep a junk text column in the model."},
+{d:0,q:"You must keep ONLY the latest row per CustomerID by UpdatedDate from a change-log table. The reliable Power Query recipe is:",o:["Remove Duplicates on CustomerID immediately","Sort by UpdatedDate descending, then Remove Duplicates on CustomerID — with Table.Buffer (or fold-stable sort) to guarantee order, OR Group By CustomerID with Max(UpdatedDate)/All Rows and extract","Remove bottom rows","Keep top 1 row"],a:[1],e:"Remove Duplicates keeps the FIRST occurrence, but sort order before dedup isn't guaranteed to be honored unless the sort is stabilized (buffer) or you use the Group By Max pattern — the dependable approach. Plain dedup keeps an arbitrary row."},
+{d:0,q:"Profiling shows OrderDate has 2% errors. Drilling in, errored values look like '2025-13-01'. Source team confirms a feed bug last March that can't be fixed retroactively; business wants those rows kept with a null date. Action?",o:["Remove errors","Replace errors with null on OrderDate","Change column to text","Replace errors with 1900-01-01"],a:[1],e:"Replace errors → null keeps the rows, makes the failure explicit and filterable. A fake sentinel date (1900) pollutes time intelligence; text typing breaks the date role."},
+{d:0,q:"Which statement about APPEND is TRUE?",o:["Columns are matched by position","Columns are matched by NAME; non-matching columns become null-filled additional columns","Both tables must have identical schemas or append fails","Append deduplicates automatically"],a:[1],e:"Append unions by column name (case-sensitive!) — mismatched names yield extra columns with nulls. No dedup occurs (it's UNION ALL semantics)."},
+{d:0,q:"A retail group receives one Excel workbook per store, all in one SharePoint folder, same layout. Requirement: automatic inclusion of new stores' files. Best approach?",o:["Import each workbook manually","SharePoint folder connector → Combine Files (sample-file transform applied to all, new files picked up at refresh)","Ask stores to email data","One query per store appended"],a:[1],e:"Folder-based combine ingests every file matching the folder at each refresh — new store files appear automatically. Per-store queries require manual maintenance."},
+{d:0,q:"Why prefer 'Fixed Decimal Number' (currency) over 'Decimal Number' for money columns?",o:["It's faster to type","Fixed decimal stores 4 decimal places as a scaled integer — avoiding floating-point representation errors and compressing better","Decimal can't hold cents","No difference"],a:[1],e:"Fixed decimal (19,4 scaled integer) avoids binary floating-point artifacts in sums and is the recommended money type. Decimal Number is double-precision float."},
+{d:0,q:"The Sales query references query 'Web_FX_Rates' (a web source). Refresh in the service fails with a privacy/firewall error, but Desktop works. Two legitimate fixes? (Choose 2)",o:["Set privacy levels for both sources consistently in the service' data source settings","Restructure: land each source in its own (staging) query, then combine — avoiding cross-source calls inside one query step","Turn off the gateway","Set everything Private"],a:[0,1],e:"The firewall blocks one source's data being sent to another with incompatible privacy. Configure compatible privacy levels in service/gateway settings, or restructure to isolate sources into staging queries. Setting both Private can make it WORSE (Private never shares)."},
+{d:0,q:"Pivot vs Unpivot: you have rows (Store, Metric, Value) where Metric ∈ {Sales, Returns, Traffic} and you need columns Sales, Returns, Traffic per store for a comparison table. Operation?",o:["Unpivot","Pivot Column on Metric with Value as values","Transpose","Group By"],a:[1],e:"Pivot turns attribute-value rows into columns (specify aggregation if multiple rows per cell). Unpivot is the reverse (wide→tall). Note tall format is usually better for MODELING; pivot is for this kind of fixed comparison shape."},
+{d:0,q:"What does 'Detect data type' / automatic type detection use to decide types on an untyped source (CSV), and what's the risk?",o:["The whole file; no risk","The first 200 rows (preview sample); later rows may not conform, causing load-time errors","The last rows","Column names"],a:[1],e:"Type detection samples the preview (commonly first 200 rows). A column that looks numeric early but contains text later errors at load. Set types deliberately and validate with full-dataset profiling."},
+{d:0,q:"A finance model needs FX-converted sales at refresh time. Rates live in a small web table; sales in SQL. Where should the conversion happen for best model performance, assuming daily rates suffice?",o:["DAX measure converting per row at query time","Power Query: merge daily rates into the fact (folding willing) and compute ConvertedAmount as a stored column","Calculated column with LOOKUPVALUE per row","In the visual"],a:[1],e:"A refresh-time computed column makes queries trivial (simple SUM) and compresses well. Per-row DAX conversion at query time (measure iterating or LOOKUPVALUE column) is far costlier. (Dynamic user-selected currency would change the answer.)"},
+{d:0,q:"Reference chains: Raw → Clean → {DimCustomer, DimProduct, FactSales}. You want the model to load only the three final tables. What do you set?",o:["Delete Raw and Clean","Disable 'Enable load' on Raw and Clean; keep load on for the three outputs","Disable refresh on the finals","Convert to functions"],a:[1],e:"Staging queries (load-disabled) keep transformation layers organized without bloating the model. Deleting them would break the references."},
+{d:0,q:"Semi-structured: a column contains JSON strings like {\"tags\":[\"a\",\"b\"]}. To get one row per tag:",o:["Split by comma","Parse JSON (Transform → Parse → JSON), expand the record, expand the tags LIST to new rows","Use DAX PATHITEM","Regex in M"],a:[1],e:"Parse JSON converts text to structured values; expand the record column, then expand the list with 'Expand to New Rows'. Comma-splitting breaks on nested content/quoting."},
+{d:1,q:"Star schema rationale: which TWO are direct benefits over one flat wide table? (Choose 2)",o:["Smaller model via normalized low-cardinality dimensions + better filter/slicer ergonomics (one Customer list, not repeated text)","Simpler, faster DAX with clean 1-to-many filter propagation","Flat tables can't be loaded into Power BI","Star schemas eliminate the need for measures"],a:[0,1],e:"Dimensions deduplicate descriptive text (compression) and give natural slicer tables; facts stay narrow. Filter direction 1→many keeps DAX predictable. Flat tables load fine — they're just worse."},
+{d:1,q:"Sales has 'CurrencyKey' and a Rates table keyed (CurrencyKey, Date). Users pick a TARGET currency in a slicer; conversion must happen dynamically. This requires:",o:["A stored converted column per currency","A disconnected currency selector + measure performing rate lookup conversion at query time (e.g., SUMX over Sales joining rates via TREATAS/LOOKUPVALUE pattern)","Bidirectional filters","Composite model"],a:[1],e:"User-selected output currency can't be precomputed for all options cheaply; the pattern is a disconnected selector harvested via SELECTEDVALUE plus a conversion measure applying daily rates. (Contrast: fixed single reporting currency → precompute in PQ.)"},
+{d:1,q:"Which cardinality/cross-filter setup is correct for DimDate (1 row per day) to FactSales (many rows per day)?",o:["One-to-one, both","One-to-many from DimDate to FactSales, single direction (DimDate filters Sales)","Many-to-many, single","One-to-many, both directions as default best practice"],a:[1],e:"Classic dimension-fact: 1→*, single direction. Bidirectional as a default is an anti-pattern (ambiguity, performance) reserved for specific needs (bridges, slicer reduction)."},
+{d:1,q:"Sales WTD (week-to-date, weeks start Monday) has no built-in DAX function. A robust measure uses:",o:["TOTALWTD","DATESINPERIOD always","CALCULATE([Sales], FILTER(ALL('Date'), 'Date'[WeekStartDate] = MAX('Date'[WeekStartDate]) && 'Date'[Date] <= MAX('Date'[Date]))) leveraging a WeekStartDate column in the date dim","SAMEPERIODLASTYEAR"],a:[2],e:"Week grain isn't covered by standard time intelligence; the pattern filters the date table to rows sharing the current week's start and up to the current date. Pre-computed week columns in the date dimension are the enabler."},
+{d:1,q:"What does CROSSFILTER(Sales[ProductKey], Product[ProductKey], BOTH) inside CALCULATE achieve vs setting the relationship bidirectional in the model?",o:["Identical global effect","Enables bidirectional filtering ONLY within that measure's evaluation, leaving the model single-direction (safer)","It creates a new relationship","It disables RLS"],a:[1],e:"CROSSFILTER scopes the cross-filter change to the calculation — you get the M→1 filtering where needed without model-wide ambiguity risk."},
+{d:1,q:"A measure must count products with no sales in context. Correct?",o:["COUNTROWS(Product) - DISTINCTCOUNT(Sales[ProductKey])","COUNTROWS(FILTER(Product, ISEMPTY(RELATEDTABLE(Sales))))","Both A and B can work, but B expresses 'no related sales rows' directly and stays correct when keys mismatch","COUNTBLANK(Sales[ProductKey])"],a:[2],e:"B iterates products and checks for an empty related-sales set — robust and idiomatic (context transition via RELATEDTABLE). A usually matches but can drift with orphaned keys/blank-row members."},
+{d:1,q:"Calculation group item 'PY' is defined as CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR('Date'[Date])). What happens when a user puts the calc group item on a visual with measure [Distinct Customers]?",o:["Error — calc groups only support SUM","The item computes the distinct customers measure shifted to prior year — calc items apply to ANY explicit measure","Nothing","Doubles values"],a:[1],e:"SELECTEDMEASURE() is the placeholder for whatever explicit measure is in context — that's the power: one PY definition serves every measure."},
+{d:1,q:"You see both Sales[Amount] (column) and a measure [Total Amount]=SUM(Sales[Amount]). Why hide the bare column? (Choose 2)",o:["Implicit aggregations on the raw column bypass your measure's logic (formatting, future business rules) and create inconsistency","Hidden columns refresh faster","Encourages all visuals to use the governed explicit measure","Columns can't be summed by users anyway"],a:[0,2],e:"Hiding numeric base columns and exposing explicit measures is standard modeling hygiene: single definition, consistent format, future-proof logic. Hiding has no refresh effect."},
+{d:1,q:"DENSE vs SKIP in RANKX: sales ties at rank 2 (two products). With SKIP, the next product ranks ___; with DENSE, ___.",o:["3; 3","4; 3","3; 4","2; 2"],a:[1],e:"SKIP (default): ranks 1,2,2,4 — ties consume positions. DENSE: 1,2,2,3 — next distinct value increments by one."},
+{d:1,q:"Model documentation/maintainability: which feature attaches explanatory text users see when hovering a measure in the field list?",o:["Synonyms","The Description property (set in Properties pane / model view)","A comment in DAX","Display folder"],a:[1],e:"Descriptions surface as field-list tooltips (and feed Copilot/Q&A context). DAX comments are author-only; folders organize, synonyms serve Q&A."},
+{d:1,q:"Optimize: a 25-column 300M-row fact in Import refreshes in 3h. Analysis only ever uses daily totals by store and product. The structural fix with the biggest impact is:",o:["Buy faster gateway hardware","Aggregate the fact to (Date, StoreKey, ProductKey) grain during prep — reducing rows by orders of magnitude — keeping detail in the source for occasional drill (agg/composite if needed)","More refreshes","Convert text keys to GUIDs"],a:[1],e:"Granularity reduction is THE lever when the analytical grain is coarser than storage grain: smaller model, faster refresh and queries. Aggregations + DirectQuery detail covers exceptional drill needs."},
+{d:1,q:"Which tool answers 'which column consumes the most memory in my model?'",o:["Performance Analyzer","VertiPaq Analyzer (e.g., in DAX Studio / Tabular Editor; or Desktop's Model explorer statistics where available)","Power Query diagnostics","Lineage view"],a:[1],e:"VertiPaq Analyzer exposes per-column/table memory, cardinality, dictionary sizes — the standard model-size diagnosis tool. Performance Analyzer measures visual/query time, not storage."},
+{d:1,q:"A visual calculation RUNNINGSUM([Sales]) differs from a measure-based running total how? (Choose 2)",o:["It computes over the visual's visible data matrix (axis order), not the model — no date-table gymnastics needed","It can be reused across all report pages","It can't be referenced by other model measures and lives only on that visual","It requires a calculation group"],a:[0,2],e:"Visual calculations operate on the visual's result set (simple, axis-aware) but are visual-scoped: not reusable in the model. Measures are model-wide but need explicit filter logic."},
+{d:1,q:"You need last-12-months rolling sales: CALCULATE([Sales], DATESINPERIOD('Date'[Date], MAX('Date'[Date]), -12, MONTH)). What does DATESINPERIOD return here?",o:["A scalar","A date table spanning 12 months back from the latest visible date, used as a filter","Only month-end dates","An error without a slicer"],a:[1],e:"DATESINPERIOD builds the contiguous date set ending at MAX(visible date) and going back 12 months — the rolling-window filter table for CALCULATE."},
+{d:2,q:"Choose the visual: compare actual vs budget vs forecast for ONE measure across 12 months, emphasizing variance.",o:["Pie chart","Line and clustered column combo (columns=actual, lines=budget/forecast) or a dedicated variance bar — combo chart is the built-in answer","Treemap","Gauge"],a:[1],e:"Combo charts overlay series of different roles on a shared month axis — the standard actual-vs-target pattern. Pies/treemaps can't show time; gauges show a single point in time."},
+{d:2,q:"Conditional formatting ICONS in a table should show ▲/▼ based on [YoY %] sign next to Sales. Configure:",o:["Emoji in the measure text everywhere","Icons conditional formatting on the Sales field, rules based on the [YoY %] measure","A custom visual","Theme JSON"],a:[1],e:"Icon sets accept rules driven by ANY measure — formatting one column by another's value. (A UNICHAR-based measure is an alternative, but icons are the built-in feature.)"},
+{d:2,q:"What does SPOTLIGHT do and where does it persist?",o:["Filters a visual","Dims all other visuals to highlight one; the state can be captured in a bookmark (Display)","Deletes other visuals","Zooms the page"],a:[1],e:"Spotlight (visual ⋯ menu) emphasizes one visual for presentation/storytelling; bookmarks capture it for guided narratives."},
+{d:2,q:"Report consumers must navigate Overview → Region pages via styled buttons that show which page is active. Best combination?",o:["Text links","Page navigator visual (auto-syncs pages, shows selected state) or buttons with Page navigation actions + conditional formatting","Bookmarks only","Hyperlinks to URLs"],a:[1],e:"The page navigator auto-generates a synced, selected-state-aware button strip; manual buttons offer bespoke styling with fx-driven formats. URL links would leave the report context."},
+{d:2,q:"Which is required before a CONSUMER can use 'Personalize visuals' on a report?",o:["Build permission on the model","The capability enabled in report settings (and not disabled by admin); consumer needs only read access","Edit rights on the report","A Pro license while viewing Premium content"],a:[1],e:"Personalization is a report setting; readers then adapt visuals for themselves and save personal bookmarks. No edit/Build permission needed."},
+{d:2,q:"An auditor needs the exact figures behind a specific visual, formatted, in Excel, repeatedly. Lowest-friction governed option?",o:["Screenshot","'Export data' from the visual (summarized), or better 'Analyze in Excel' against the model for refreshable pivot access (requires Build)","Recreate the report in Excel","Database access"],a:[1],e:"Visual export gives the one-off table; Analyze in Excel provides live, refreshable, RLS-respecting pivots — the durable auditor workflow. Build permission is the gate."},
+{d:2,q:"Key influencers vs Decomposition tree vs Smart narrative: which statement is CORRECT?",o:["All three are statistical driver analyses","Key influencers ranks statistical drivers of a target; decomposition tree is user-driven hierarchical breakdown (with AI splits); smart narrative generates dynamic text summaries","Smart narrative requires Copilot capacity","Decomposition tree predicts the future"],a:[1],e:"Three different jobs: inferential drivers, exploratory breakdown, and auto-text. Classic smart narrative works without Copilot (the Copilot 'narrative visual' is the newer, capacity-gated cousin)."},
+{d:2,q:"Binning: you bin Order Value into buckets of 50. Stakeholders later want decile-based comparison instead. Which feature replaces fixed-size bins with equal-COUNT groups?",o:["Smaller bin size","Percentile-based grouping via DAX (PERCENTILEX-based custom column/measure) — built-in binning only supports size/count of bins, so deciles need a calculated approach","Clustering","List grouping"],a:[1],e:"Built-in binning = equal WIDTH (or number of bins). Equal-frequency (deciles) requires DAX/PQ logic (rank ÷ count, or PERCENTILEX thresholds). Knowing the limitation is the exam point."},
+{d:2,q:"Report performance: the page hosts a 500-point scatter, 6 cards, 4 slicers, a 10k-row table, and a map. Executives only need the headline KPIs and trend. Best FIRST optimization?",o:["Premium capacity","Redesign the page: cut the 10k-row table and decorative visuals, aggregate the scatter — reduce visuals/data points per page","Turn off interactions","Make everything DirectQuery"],a:[1],e:"Page design is the first lever: every visual = at least one query; huge tables and dense scatters dominate render time. Capacity won't fix an over-designed page."},
+{d:2,q:"Slicer types: business wants a date range with draggable endpoints AND relative options like 'Last 3 months'. Which slicer configurations support this? (Choose 2)",o:["Between (numeric/date range slider)","Relative date slicer","Dropdown list slicer","Hierarchy slicer"],a:[0,1],e:"'Between' gives the draggable range; 'Relative date' gives last-N-period presets. Dropdown/hierarchy don't provide either behavior for dates."},
+{d:2,q:"You add a Q&A visual and type 'top 5 products by margin in 2025 as bar chart'. What determines whether 'margin' resolves?",o:["Only exact column names work","Model metadata: field names, synonyms, and Q&A training; 'as bar chart' sets the visual type","Q&A can't do top N","The theme"],a:[1],e:"Q&A parses against names+synonyms+linguistic schema, supports top-N phrasing, and accepts visual-type hints. Curate synonyms for business vocabulary like 'margin'."},
+{d:2,q:"Paginated vs interactive: which TWO statements are TRUE? (Choose 2)",o:["Paginated reports use Power BI Report Builder and render ALL rows across pages (no visual truncation)","Paginated reports support report parameters and pixel-perfect print/PDF layout","Paginated reports are edited in Power BI Desktop","Interactive reports are better for 10,000-row printable statements"],a:[0,1],e:"Report Builder authors RDL files with full-row rendering, parameters, and exact layout — built for operational/print scenarios. Desktop ≠ paginated authoring; long printable outputs are paginated's home turf."},
+{d:2,q:"Accessibility check: a stoplight status table uses ONLY red/green cell fills. Two consumers are red-green colorblind. Fix with least redesign?",o:["Tell them the values","Add a second channel: icons/text labels (e.g., ▲▼ or OK/RISK) alongside or instead of pure color; verify contrast","Bigger cells","Remove status column"],a:[1],e:"Never encode meaning in hue alone. Icons or text add a redundant channel; conditional-formatting icons make this a quick fix."},
+{d:2,q:"You configure drillthrough to a 'Customer 360' page with 'Keep all filters' OFF and CustomerName in the drillthrough well. The user drills from a visual filtered to Region=West, Year=2025. What filters apply on arrival?",o:["CustomerName + Region + Year","Only the drilled CustomerName value (plus the target page's own filters)","No filters","Only Region"],a:[1],e:"With 'Keep all filters' off, only the drillthrough field's value transfers; source-page context (Region/Year) is dropped. Turning it on would carry the full filter context too."},
+{d:3,q:"List the assignment that gives ONLY these abilities: see workspace content list, open reports, no edits, RLS enforced.",o:["Contributor","Viewer","Member","Build permission"],a:[1],e:"Viewer = read-only workspace consumption with RLS honored. Build is a model-level permission for creating new content, not a workspace role."},
+{d:3,q:"App update flow: a Contributor edits a report in the workspace. Consumers of the APP report no change. Why?",o:["Apps auto-sync hourly","Apps are snapshots published from the workspace; someone with Member+ (or permitted contributor setting) must 'Update app' to push changes","The report is corrupt","Consumers must refresh their browser"],a:[1],e:"Workspace content and the published app are decoupled; Update app republishes. Also recall: by default Contributors can't update the app unless the workspace setting allows it."},
+{d:3,q:"Scheduled refresh of an Import model with an on-prem source runs under which credentials?",o:["The viewer's identity","The credentials stored on the gateway DATA SOURCE definition (configured by the gateway/data source admin), mapped in the model's settings","The capacity service account","Anonymous"],a:[1],e:"Gateway data sources hold stored credentials used for refresh regardless of viewers. Model owners map their model's source to the gateway data source they're authorized on."},
+{d:3,q:"Which TWO require Premium/Fabric capacity or PPU (not plain Pro)? (Choose 2)",o:["Deployment pipelines","Row-level security","XMLA endpoint read/write","Scheduled refresh"],a:[0,2],e:"Pipelines and XMLA read/write are capacity/PPU features. RLS and scheduled refresh work on Pro shared capacity."},
+{d:3,q:"A report consumer reports numbers that differ from a teammate's view of the SAME report at the same time. Most likely governed cause?",o:["Caching bug","Row-level security: each sees rows allowed by their role/mapping","Different browsers","Time zones"],a:[1],e:"Per-user data differences in one report are RLS by design. Verify role assignments before suspecting defects."},
+{d:3,q:"Sensitivity labels vs endorsement vs workspace roles — which statement is TRUE?",o:["Labels grant permissions","Labels classify/protect data (esp. on export); endorsement signals trust/discoverability; roles/permissions actually control access — three orthogonal mechanisms","Endorsement encrypts exports","Roles classify data"],a:[1],e:"Know the lanes: classification/protection (Purview labels), quality signaling (promote/certify), authorization (roles, item permissions, RLS/OLS)."},
+{d:3,q:"The semantic model must be refreshed immediately after a nightly warehouse load completes (variable finish time), not on a fixed clock. Best mechanism?",o:["8 scheduled slots spread overnight","Trigger an on-demand refresh from the orchestration pipeline via the Power BI REST API (or Fabric pipeline activity) when the load finishes","Manual refresh by an admin each morning","Automatic page refresh"],a:[1],e:"Event-driven refresh = REST API enhanced refresh (or Fabric/Data Factory semantic model refresh activity) called as the last orchestration step. Fixed schedules either run too early or waste slots."},
+{d:3,q:"Workspace contact list: what is it for?",o:["Marketing emails","Defines who receives notifications/questions about the workspace (e.g., refresh failures, access requests context) instead of defaulting to all admins","RLS mapping","Billing"],a:[1],e:"Contacts route workspace-related notifications and user inquiries to the right owners — a governance hygiene setting in workspace configuration."}
+];
+const DOMS=["Prepare the data","Model the data","Visualize and analyze","Manage and secure"];
+let answers=QS.map(()=>[]),flags=QS.map(()=>false),cur=0,timeLeft=100*60,timerInt=null,finished=false;
+function startExam(){document.getElementById('startScreen').classList.add('hidden');document.getElementById('exam').classList.remove('hidden');
+timerInt=setInterval(()=>{timeLeft--;const m=Math.floor(timeLeft/60),s=timeLeft%60;const t=document.getElementById('timer');
+t.textContent=String(m).padStart(2,'0')+":"+String(s).padStart(2,'0');if(timeLeft<=600)t.classList.add('low');
+if(timeLeft<=0){clearInterval(timerInt);submit();}},1000);
+buildNav();render();}
+function buildNav(){const n=document.getElementById('qnav');n.innerHTML='';QS.forEach((q,i)=>{const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>{cur=i;render();};n.appendChild(b);});}
+function updNav(){[...document.getElementById('qnav').children].forEach((b,i)=>{b.className='';if(answers[i].length)b.classList.add('ans');if(flags[i])b.classList.add('flagged');if(i===cur)b.classList.add('cur');});}
+function render(){const q=QS[cur];
+document.getElementById('qcount').textContent='Question '+(cur+1)+' / '+QS.length;
+document.getElementById('dom').textContent=DOMS[q.d];
+document.getElementById('qtext').textContent=q.q;
+document.getElementById('mnote').textContent=q.a.length>1?'Select '+q.a.length+' answers.':'';
+document.getElementById('flagBtn').textContent=flags[cur]?'⚑ Flagged':'⚑ Flag';
+const o=document.getElementById('opts');o.innerHTML='';
+q.o.forEach((t,i)=>{const div=document.createElement('div');div.className='opt'+(answers[cur].includes(i)?' sel':'');
+div.textContent=String.fromCharCode(65+i)+'.  '+t;
+div.onclick=()=>{if(q.a.length>1){const ix=answers[cur].indexOf(i);if(ix>=0)answers[cur].splice(ix,1);else answers[cur].push(i);}else{answers[cur]=[i];}render();};
+o.appendChild(div);});
+updNav();}
+function move(d){cur=Math.min(QS.length-1,Math.max(0,cur+d));render();}
+function toggleFlag(){flags[cur]=!flags[cur];render();}
+function confirmSubmit(){const un=answers.filter(a=>!a.length).length;
+if(confirm((un?un+' unanswered question(s). ':'')+'Submit exam?'))submit();}
+function isCorrect(i){const q=QS[i],a=answers[i];return a.length===q.a.length&&q.a.every(x=>a.includes(x));}
+function submit(){if(finished)return;finished=true;clearInterval(timerInt);
+document.getElementById('exam').classList.add('hidden');document.getElementById('results').classList.remove('hidden');
+let right=0;const domTot=[0,0,0,0],domRight=[0,0,0,0];
+QS.forEach((q,i)=>{domTot[q.d]++;if(isCorrect(i)){right++;domRight[q.d]++;}});
+const pct=Math.round(right/QS.length*100);
+document.getElementById('finalPct').textContent=pct+'%';
+const pass=pct>=70;
+document.getElementById('passline').innerHTML=right+' / '+QS.length+' correct — <b class="'+(pass?'pass':'fail')+'">'+(pass?'PASS':'BELOW the 70% benchmark')+'</b> (real exam: 700/1000 scaled)';
+const db=document.getElementById('dombars');db.innerHTML='';
+DOMS.forEach((d,i)=>{if(!domTot[i])return;const p=Math.round(domRight[i]/domTot[i]*100);
+db.innerHTML+='<div class="domrow"><span class="nm">'+d+'</span><div class="bar"><div style="width:'+p+'%;background:'+(p>=70?'var(--green)':'var(--red)')+'"></div></div><span class="pc">'+domRight[i]+'/'+domTot[i]+' ('+p+'%)</span></div>';});
+renderReview();window.scrollTo(0,0);}
+function renderReview(){const onlyW=document.getElementById('onlyWrong').checked;const r=document.getElementById('review');r.innerHTML='';
+QS.forEach((q,i)=>{const ok=isCorrect(i);if(onlyW&&ok)return;
+const box=document.createElement('div');box.className='qbox';box.style.marginBottom='14px';
+let oh='';q.o.forEach((t,j)=>{let cls='opt';if(q.a.includes(j))cls+=' correct';else if(answers[i].includes(j))cls+=' wrong';
+oh+='<div class="'+cls+'" style="cursor:default">'+String.fromCharCode(65+j)+'.  '+t.replace(/</g,'&lt;')+'</div>';});
+box.innerHTML='<div class="dom">Q'+(i+1)+' · '+DOMS[q.d]+' · '+(ok?'<span style="color:var(--green)">✓ correct</span>':'<span style="color:var(--red)">✗ '+(answers[i].length?'incorrect':'unanswered')+'</span>')+'</div>'
++'<div class="qtext">'+q.q.replace(/</g,'&lt;')+'</div><div class="opts">'+oh+'</div>'
++'<div class="expl">'+q.e.replace(/</g,'&lt;')+'</div>';
+r.appendChild(box);});
+if(!r.innerHTML)r.innerHTML='<p style="color:var(--muted)">Nothing to review — perfect score on this filter. 🎉</p>';}
+</script>
+</body>
+</html>

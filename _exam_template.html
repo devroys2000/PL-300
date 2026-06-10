@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>__TITLE__</title>
+<style>
+:root{--bg:#0f1117;--card:#1a1d27;--accent:#f2c811;--accent2:#4fc3f7;--text:#e8eaf0;--muted:#8a90a4;--green:#4caf7d;--red:#e05d5d;--border:#2e3344;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:20px 14px;min-height:100vh;}
+.wrap{width:min(860px,96vw);}
+h1{font-size:1.3rem;}h1 span{color:var(--accent);}
+.sub{color:var(--muted);font-size:.85rem;margin:4px 0 16px;line-height:1.5;}
+.topbar{position:sticky;top:0;background:var(--bg);z-index:5;padding:10px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+#timer{font-size:1.15rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;}
+#timer.low{color:var(--red);}
+.qnav{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 16px;}
+.qnav button{width:34px;height:30px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-size:.75rem;}
+.qnav button.ans{background:#2a3a2e;color:var(--green);border-color:var(--green);}
+.qnav button.cur{border-color:var(--accent);color:var(--accent);font-weight:700;}
+.qnav button.flagged{border-color:#e0a05d;color:#e0a05d;}
+.qbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;}
+.dom{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent2);margin-bottom:10px;font-weight:600;}
+.qtext{font-size:1rem;line-height:1.6;white-space:pre-wrap;}
+.multi-note{color:var(--accent2);font-size:.8rem;margin-top:8px;}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:16px;}
+.opt{background:#202434;border:1px solid var(--border);border-radius:10px;padding:12px 14px;cursor:pointer;font-size:.92rem;line-height:1.45;}
+.opt:hover{border-color:var(--accent2);}
+.opt.sel{border-color:var(--accent);background:#2a2c1e;}
+.opt.correct{border-color:var(--green);background:#1d2f26;}
+.opt.wrong{border-color:var(--red);background:#33201f;}
+.btnrow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+button.b{background:var(--accent);color:#111;border:none;border-radius:10px;padding:11px 22px;font-size:.92rem;font-weight:600;cursor:pointer;}
+button.ghost{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:11px 22px;font-size:.92rem;cursor:pointer;}
+button.flag{background:transparent;color:#e0a05d;border:1px solid #e0a05d;border-radius:10px;padding:11px 16px;cursor:pointer;}
+.expl{margin-top:14px;padding:14px;border-radius:10px;background:#11131c;border-left:3px solid var(--accent2);font-size:.88rem;line-height:1.55;white-space:pre-wrap;}
+.hidden{display:none;}
+.result{padding:30px 10px;}
+.result h2{text-align:center;}
+.score{font-size:3.2rem;font-weight:700;color:var(--accent);text-align:center;margin:6px 0;}
+.passline{text-align:center;color:var(--muted);margin-bottom:22px;}
+.passline b.pass{color:var(--green);} .passline b.fail{color:var(--red);}
+.dombars{display:flex;flex-direction:column;gap:10px;max-width:560px;margin:0 auto 26px;}
+.domrow{display:flex;align-items:center;gap:10px;font-size:.85rem;}
+.domrow .nm{width:170px;color:var(--muted);}
+.domrow .bar{flex:1;height:14px;background:var(--card);border-radius:7px;overflow:hidden;}
+.domrow .bar div{height:100%;background:var(--accent2);}
+.domrow .pc{width:90px;text-align:right;font-variant-numeric:tabular-nums;}
+.start{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;text-align:center;}
+.start ul{text-align:left;display:inline-block;color:var(--muted);font-size:.9rem;line-height:1.9;margin:14px 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>__TITLE_HTML__</h1>
+<div class="sub">__SUBTITLE__</div>
+
+<div id="startScreen" class="start">
+<h2>Ready?</h2>
+<ul>
+<li>__NQ__ questions · <b>100 minutes</b> (real exam pacing)</li>
+<li>Mix of single-answer and multi-select (multi-select tells you how many to pick)</li>
+<li>No feedback until you submit — just like the real thing</li>
+<li>Flag questions to revisit; the navigator tracks answered/flagged</li>
+<li>Passing benchmark: <b>70%</b> (≈ Microsoft's 700/1000 scaled cut)</li>
+</ul><br>
+<button class="b" onclick="startExam()">Start exam</button>
+</div>
+
+<div id="exam" class="hidden">
+<div class="topbar"><b id="qcount"></b><span id="timer">100:00</span></div>
+<div class="qnav" id="qnav"></div>
+<div class="qbox">
+<div class="dom" id="dom"></div>
+<div class="qtext" id="qtext"></div>
+<div class="multi-note" id="mnote"></div>
+<div class="opts" id="opts"></div>
+<div class="btnrow">
+<button class="ghost" onclick="move(-1)">← Prev</button>
+<button class="b" onclick="move(1)">Next →</button>
+<button class="flag" onclick="toggleFlag()" id="flagBtn">⚑ Flag</button>
+<button class="ghost" style="margin-left:auto;border-color:var(--accent);color:var(--accent)" onclick="confirmSubmit()">Submit exam</button>
+</div>
+</div>
+</div>
+
+<div id="results" class="hidden result">
+<h2>Results</h2>
+<div class="score" id="finalPct"></div>
+<div class="passline" id="passline"></div>
+<div class="dombars" id="dombars"></div>
+<h3 style="margin:18px 0 10px">Review</h3>
+<div style="margin-bottom:12px"><label><input type="checkbox" id="onlyWrong" checked onchange="renderReview()"> Show incorrect only</label></div>
+<div id="review"></div>
+</div>
+</div>
+<script>
+const QS=/*__QUESTIONS__*/[];
+const DOMS=["Prepare the data","Model the data","Visualize and analyze","Manage and secure"];
+let answers=QS.map(()=>[]),flags=QS.map(()=>false),cur=0,timeLeft=100*60,timerInt=null,finished=false;
+function startExam(){document.getElementById('startScreen').classList.add('hidden');document.getElementById('exam').classList.remove('hidden');
+timerInt=setInterval(()=>{timeLeft--;const m=Math.floor(timeLeft/60),s=timeLeft%60;const t=document.getElementById('timer');
+t.textContent=String(m).padStart(2,'0')+":"+String(s).padStart(2,'0');if(timeLeft<=600)t.classList.add('low');
+if(timeLeft<=0){clearInterval(timerInt);submit();}},1000);
+buildNav();render();}
+function buildNav(){const n=document.getElementById('qnav');n.innerHTML='';QS.forEach((q,i)=>{const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>{cur=i;render();};n.appendChild(b);});}
+function updNav(){[...document.getElementById('qnav').children].forEach((b,i)=>{b.className='';if(answers[i].length)b.classList.add('ans');if(flags[i])b.classList.add('flagged');if(i===cur)b.classList.add('cur');});}
+function render(){const q=QS[cur];
+document.getElementById('qcount').textContent='Question '+(cur+1)+' / '+QS.length;
+document.getElementById('dom').textContent=DOMS[q.d];
+document.getElementById('qtext').textContent=q.q;
+document.getElementById('mnote').textContent=q.a.length>1?'Select '+q.a.length+' answers.':'';
+document.getElementById('flagBtn').textContent=flags[cur]?'⚑ Flagged':'⚑ Flag';
+const o=document.getElementById('opts');o.innerHTML='';
+q.o.forEach((t,i)=>{const div=document.createElement('div');div.className='opt'+(answers[cur].includes(i)?' sel':'');
+div.textContent=String.fromCharCode(65+i)+'.  '+t;
+div.onclick=()=>{if(q.a.length>1){const ix=answers[cur].indexOf(i);if(ix>=0)answers[cur].splice(ix,1);else answers[cur].push(i);}else{answers[cur]=[i];}render();};
+o.appendChild(div);});
+updNav();}
+function move(d){cur=Math.min(QS.length-1,Math.max(0,cur+d));render();}
+function toggleFlag(){flags[cur]=!flags[cur];render();}
+function confirmSubmit(){const un=answers.filter(a=>!a.length).length;
+if(confirm((un?un+' unanswered question(s). ':'')+'Submit exam?'))submit();}
+function isCorrect(i){const q=QS[i],a=answers[i];return a.length===q.a.length&&q.a.every(x=>a.includes(x));}
+function submit(){if(finished)return;finished=true;clearInterval(timerInt);
+document.getElementById('exam').classList.add('hidden');document.getElementById('results').classList.remove('hidden');
+let right=0;const domTot=[0,0,0,0],domRight=[0,0,0,0];
+QS.forEach((q,i)=>{domTot[q.d]++;if(isCorrect(i)){right++;domRight[q.d]++;}});
+const pct=Math.round(right/QS.length*100);
+document.getElementById('finalPct').textContent=pct+'%';
+const pass=pct>=70;
+document.getElementById('passline').innerHTML=right+' / '+QS.length+' correct — <b class="'+(pass?'pass':'fail')+'">'+(pass?'PASS':'BELOW the 70% benchmark')+'</b> (real exam: 700/1000 scaled)';
+const db=document.getElementById('dombars');db.innerHTML='';
+DOMS.forEach((d,i)=>{if(!domTot[i])return;const p=Math.round(domRight[i]/domTot[i]*100);
+db.innerHTML+='<div class="domrow"><span class="nm">'+d+'</span><div class="bar"><div style="width:'+p+'%;background:'+(p>=70?'var(--green)':'var(--red)')+'"></div></div><span class="pc">'+domRight[i]+'/'+domTot[i]+' ('+p+'%)</span></div>';});
+renderReview();window.scrollTo(0,0);}
+function renderReview(){const onlyW=document.getElementById('onlyWrong').checked;const r=document.getElementById('review');r.innerHTML='';
+QS.forEach((q,i)=>{const ok=isCorrect(i);if(onlyW&&ok)return;
+const box=document.createElement('div');box.className='qbox';box.style.marginBottom='14px';
+let oh='';q.o.forEach((t,j)=>{let cls='opt';if(q.a.includes(j))cls+=' correct';else if(answers[i].includes(j))cls+=' wrong';
+oh+='<div class="'+cls+'" style="cursor:default">'+String.fromCharCode(65+j)+'.  '+t.replace(/</g,'&lt;')+'</div>';});
+box.innerHTML='<div class="dom">Q'+(i+1)+' · '+DOMS[q.d]+' · '+(ok?'<span style="color:var(--green)">✓ correct</span>':'<span style="color:var(--red)">✗ '+(answers[i].length?'incorrect':'unanswered')+'</span>')+'</div>'
++'<div class="qtext">'+q.q.replace(/</g,'&lt;')+'</div><div class="opts">'+oh+'</div>'
++'<div class="expl">'+q.e.replace(/</g,'&lt;')+'</div>';
+r.appendChild(box);});
+if(!r.innerHTML)r.innerHTML='<p style="color:var(--muted)">Nothing to review — perfect score on this filter. 🎉</p>';}
+</script>
+</body>
+</html>
